@@ -4,13 +4,19 @@
 
 ## Project overview
 
-This Python Course Design project provides a terminal menu for managing student records during a session. A user can register a student, find a record by ID, change its details, remove it or view the full list.
+This Python Course Design project provides a terminal menu for managing student records during a session. It uses functions, a class, lists, dictionaries and exception handling. Records stay in memory until the program exits.
 
-The program uses functions, a class, lists, dictionaries and exception handling. Records are held in memory until the program exits.
+## Requirements and getting started
 
-## Start the program
+### Requirements
 
-Use Python 3.8 or newer. No additional packages are required.
+- Python 3.8 or newer
+- A terminal
+- No additional Python packages
+
+### Getting started
+
+Clone the repository and start the program.
 
 ```bash
 git clone https://github.com/muazss/python-course-design.git
@@ -20,19 +26,31 @@ python3 main.py
 
 On Windows, use `python main.py` if `python3` is unavailable.
 
-## Menu guide
+## Features
 
-| Choice | What happens |
+| Operation | Result |
 | --- | --- |
-| 1 | Enter a name, gender and phone number. The program assigns a new ID. |
-| 2 | Enter an ID and confirm to delete that student. |
-| 3 | Enter an ID and provide the student's updated details. |
-| 4 | Display the current student records in a table. |
-| 0 | Confirm that you want to exit. |
+| Add | Create a student with a name, gender and phone number. The program assigns an ID. |
+| Delete | Remove a student by ID after confirmation. |
+| Modify | Update a student's details using their ID. |
+| View | Display the current records in a table. |
+| Exit | Ask for confirmation before closing the program. |
 
-### Sample walkthrough
+## Usage
 
-This example uses the name Muaz and a sample phone number. The menu appears between actions.
+Choose an option at the menu. Enter a student ID when deleting or modifying a record.
+
+| Key | Action |
+| --- | --- |
+| `1` | Add student |
+| `2` | Delete student |
+| `3` | Modify student |
+| `4` | View all students |
+| `0` | Exit |
+
+### Example session
+
+The example uses a sample phone number. The menu appears between actions.
 
 ```text
 Choose an option: 1
@@ -51,22 +69,28 @@ Exit the system? (yes/no): yes
 Thank you for using the system!
 ```
 
-## Program design
+## Code structure
 
-Each student is represented by a dictionary. Phone numbers are text so leading zeros are preserved.
+| Component | Responsibility |
+| --- | --- |
+| `main()` | Runs the menu and dispatches actions. |
+| `print_menu()` | Displays the available choices. |
+| `read_student_id()` | Reads and checks a numeric ID. |
+| `read_details()` | Prompts for the student's details. |
+| `show_students()` | Prints the current records. |
+| `StudentManager` | Adds, finds, modifies and deletes records. |
+
+The implementation is in `main.py`. Automated cases are in `tests/test_students.py`. The `.gitignore` file excludes generated Python files and local data files.
+
+### Data model
+
+`StudentManager` stores a list of dictionaries. Each dictionary represents one student.
 
 ```python
 {"id": 1, "name": "Muaz", "gender": "Not specified", "phone": "012345"}
 ```
 
-The `StudentManager` class keeps the records and assigns IDs. IDs remain stable when another student is deleted. The menu in `main()` reads input and calls the appropriate operation.
-
-| File | Responsibility |
-| --- | --- |
-| `main.py` | Student manager, menu and input handling |
-| `tests/test_students.py` | Automated tests of student operations |
-| `README.md` | Setup, usage and course documentation |
-| `.gitignore` | Excludes generated Python files and local data files |
+The phone number is text to preserve leading zeros. IDs remain stable when another student is deleted.
 
 ## Test plan
 
@@ -76,7 +100,7 @@ From the project folder, run
 python3 -m unittest discover -s tests
 ```
 
-The five written cases cover adding, modifying and deleting students, rejecting empty details and keeping IDs unique within a session. Record the actual results after running the tests.
+The five cases cover adding, modifying and deleting students, rejecting empty details and keeping IDs unique within a session. The local run on December 29, 2026 passed all five cases.
 
 ## Course milestones
 
@@ -105,7 +129,7 @@ Push genuine progress to GitHub each working day. Each member should be able to 
 - [x] English README with setup instructions and role placeholders
 - [x] At least three written test cases
 - [ ] Confirm group names and roles
-- [ ] Run tests and record results
+- [x] Run tests and record results
 - [ ] Complete peer code review
 - [ ] Record a 2–3 minute screen demo with English narration
 - [ ] Prepare the 5-minute presentation and 2-minute Q&A
