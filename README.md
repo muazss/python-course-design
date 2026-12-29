@@ -1,24 +1,16 @@
-# Student Management System (V10.0)
+# Student Management System V10.0
 
-A beginner friendly Python command line program for managing a classroom's student records during a session. Users can add, delete, modify and view students through a menu. Each record contains an ID, name, gender and phone number.
+**Author** Muaz · [GitHub @muazss](https://github.com/muazss)
 
-This project is for the Python Course Design assignment. It uses functions, a class, lists, dictionaries, input validation and exception handling.
+## Project overview
 
-## Features
+This Python Course Design project provides a terminal menu for managing student records during a session. A user can register a student, find a record by ID, change its details, remove it or view the full list.
 
-- **Add student** — Enter a name, gender and phone number. The program assigns a unique ID for the session.
-- **Delete student** — Enter an ID and confirm the deletion.
-- **Modify student** — Enter an ID and replace the student's name, gender and phone number.
-- **View all students** — Display the current records in a table.
-- **Safe exit** — Confirm before leaving the menu.
+The program uses functions, a class, lists, dictionaries and exception handling. Records are held in memory until the program exits.
 
-## Requirements
+## Start the program
 
-Python 3.8 or newer is recommended. The program uses the Python standard library and needs no additional packages.
-
-## Getting started
-
-Download the repository from [Python Course Design](https://github.com/muazss/python-course-design), or clone it with
+Use Python 3.8 or newer. No additional packages are required.
 
 ```bash
 git clone https://github.com/muazss/python-course-design.git
@@ -28,86 +20,67 @@ python3 main.py
 
 On Windows, use `python main.py` if `python3` is unavailable.
 
-## Using the menu
+## Menu guide
 
-| Option | Action |
+| Choice | What happens |
 | --- | --- |
-| 1 | Add a student. |
-| 2 | Delete a student by ID after confirmation. |
-| 3 | Modify a student's details by ID. |
-| 4 | View all students. |
-| 0 | Exit after confirmation. |
+| 1 | Enter a name, gender and phone number. The program assigns a new ID. |
+| 2 | Enter an ID and confirm to delete that student. |
+| 3 | Enter an ID and provide the student's updated details. |
+| 4 | Display the current student records in a table. |
+| 0 | Confirm that you want to exit. |
 
-Records exist only while the program is running. Use fictional student information when demonstrating the project.
+### Sample walkthrough
 
-### Example session
-
-The following example shows selected prompts and responses. The menu appears between actions.
+This example uses the name Muaz and a sample phone number. The menu appears between actions.
 
 ```text
 Choose an option: 1
-Name: Alice
-Gender: F
+Name: Muaz
+Gender: Not specified
 Phone: 012345
 Student added with ID 1.
 
 Choose an option: 4
 ID     Name                     Gender         Phone
 -------------------------------------------------------
-1      Alice                    F              012345
+1      Muaz                     Not specified  012345
 
 Choose an option: 0
 Exit the system? (yes/no): yes
 Thank you for using the system!
 ```
 
-## Code structure
+## Program design
 
-| File | Purpose |
-| --- | --- |
-| `main.py` | Contains the student manager, menu and input functions. |
-| `tests/test_students.py` | Contains automated tests for the student manager. |
-| `README.md` | Explains setup, usage and course requirements. |
-| `.gitignore` | Excludes generated Python files and local data files from Git. |
-
-The `StudentManager` class keeps a list of student dictionaries and assigns IDs. Its methods add, find, delete and modify records. The menu in `main()` calls these methods after reading user input.
-
-A record has this structure
+Each student is represented by a dictionary. Phone numbers are text so leading zeros are preserved.
 
 ```python
-{"id": 1, "name": "Alice", "gender": "F", "phone": "012345"}
+{"id": 1, "name": "Muaz", "gender": "Not specified", "phone": "012345"}
 ```
 
-Phone numbers are stored as text to preserve leading zeros. IDs remain stable when other records are deleted.
+The `StudentManager` class keeps the records and assigns IDs. IDs remain stable when another student is deleted. The menu in `main()` reads input and calls the appropriate operation.
 
-## Tests
+| File | Responsibility |
+| --- | --- |
+| `main.py` | Student manager, menu and input handling |
+| `tests/test_students.py` | Automated tests of student operations |
+| `README.md` | Setup, usage and course documentation |
+| `.gitignore` | Excludes generated Python files and local data files |
 
-Run the tests from the project folder with
+## Test plan
+
+From the project folder, run
 
 ```bash
 python3 -m unittest discover -s tests
 ```
 
-The five written cases cover adding, modifying and deleting students, rejecting empty details and avoiding reuse of IDs during a session. Run the tests and record the actual results before submission.
+The five written cases cover adding, modifying and deleting students, rejecting empty details and keeping IDs unique within a session. Record the actual results after running the tests.
 
-## Known limitations
+## Course milestones
 
-- Records are stored in memory and are lost when the program exits.
-- Empty fields and missing student IDs are rejected. Phone number formats and duplicate names are not checked.
-- The program has a terminal menu and does not include a graphical interface.
-
-## Possible improvements
-
-- [ ] Save and load records using JSON or CSV.
-- [ ] Search for students by name.
-- [ ] Sort the student list.
-- [ ] Add phone format validation and duplicate detection.
-
-## Course requirements
-
-### Group roles
-
-The course asks groups of 3–4 students to share and rotate responsibilities. Replace the placeholders with names and actual contributions.
+The course asks groups of 3–4 students to share and rotate responsibilities. Replace these placeholders with the group's names and actual contributions.
 
 | Member | Initial responsibility |
 | --- | --- |
@@ -116,14 +89,12 @@ The course asks groups of 3–4 students to share and rotate responsibilities. R
 | To be confirmed | Documentation and demo |
 | To be confirmed, if applicable | Additional development and review |
 
-### Weekly schedule
-
-| Day | Course activity | Project work |
+| Day | Course activity | Project task |
 | --- | --- | --- |
-| 1 | Set up Python, VS Code and Git. | Run a starter script and review Python basics. |
-| 2 | Practice functions, file handling and error handling. | Practice input validation and plan the student record structure. |
-| 3 | Choose the topic and build a prototype. | Implement the menu and student operations. |
-| 4 | Finish features, tests and README, and exchange code for review. | Review input handling, run tests and arrange peer review. |
+| 1 | Set up Python, VS Code and Git. | Review Python basics and run a starter script. |
+| 2 | Practice functions, file handling and errors. | Plan the student record structure and input checks. |
+| 3 | Choose a topic and build a prototype. | Implement the menu and student operations. |
+| 4 | Finish features, tests and documentation. Exchange code for review. | Review input handling, run tests and arrange peer review. |
 | 5 | Present and submit the project. | Record the demo, explain the code and answer questions. |
 
 Push genuine progress to GitHub each working day. Each member should be able to explain their contribution.
@@ -140,13 +111,9 @@ Push genuine progress to GitHub each working day. Each member should be able to 
 - [ ] Prepare the 5-minute presentation and 2-minute Q&A
 - [ ] Push daily progress and submit the repository link
 
-### Demo and presentation
+### Demo and grading
 
-For the video, introduce the classroom problem, add two fictional students, modify one record, view the table and delete a record. Show the exit confirmation and explain that records are held in memory for the session.
-
-For the presentation, explain the menu, the student record structure and input handling. Share the test results once available. Each member should explain their contribution and be ready for questions.
-
-### Grading criteria
+For the video, introduce the classroom problem, add two fictional students, modify one record, view the table and delete a record. Show the exit confirmation and explain the session storage. During the presentation, explain the menu, record structure and input handling. Share test results when available.
 
 | Criterion | Weight |
 | --- | --- |
@@ -156,6 +123,8 @@ For the presentation, explain the menu, the student record structure and input h
 | Demo and Q&A | 15% |
 | Peer evaluation | 10% |
 
-## Author
+## Limitations and next steps
 
-Muaz ([@muazss](https://github.com/muazss))
+Records are lost when the program exits. Empty fields and missing IDs are rejected. Phone formats and duplicate names are not checked. The interface runs in the terminal.
+
+Possible improvements include saving records to JSON or CSV, searching by name, sorting the list, and checking phone formats and duplicates.
