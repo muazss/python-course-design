@@ -1,8 +1,3 @@
-"""Manage student records during a command line session."""
-
-VERSION = "10.0"
-
-
 class StudentManager:
     """Keep student records in memory while the program is running."""
 
@@ -120,7 +115,5 @@ def main():
                 print(error)
     except (EOFError, KeyboardInterrupt):
         print("\nExiting the system.")
-
-
 if __name__ == "__main__":
     main()
