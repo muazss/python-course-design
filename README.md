@@ -1,4 +1,4 @@
-# Student Management System
+# Student Management System (V10.0)
 
 A beginner friendly Python command line program for managing a classroom's student records during a session. Users can add, delete, modify and view students through a menu. Each record contains an ID, name, gender and phone number.
 
@@ -156,6 +156,6 @@ For the presentation, explain the menu, the student record structure and input h
 | Demo and Q&A | 15% |
 | Peer evaluation | 10% |
 
-## Inspiration
+## Author
 
-The menu and feature ideas follow the [Python Design](https://github.com/rajj008/Python-design) example. The program and tests in this repository were written for this project.
+Muaz ([@muazss](https://github.com/muazss))
