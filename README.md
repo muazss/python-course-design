@@ -1,4 +1,4 @@
-# Student Management System V10.0
+# Student Management System 
 
 **Author** Muaz · [GitHub @muazss](https://github.com/muazss)
 
