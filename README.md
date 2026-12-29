@@ -1,4 +1,4 @@
-# Student Management System 
+# Student Management System
 
 **Author** Muaz · [GitHub @muazss](https://github.com/muazss)
 

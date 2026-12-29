@@ -1,3 +1,5 @@
+"""Manage student records during a command line session."""
+
 class StudentManager:
     """Keep student records in memory while the program is running."""
 
@@ -41,7 +43,7 @@ class StudentManager:
 
 def print_menu():
     print("=" * 40)
-    print(f"Student Management System V{VERSION}")
+    print("Student Management System")
     print("1. Add student")
     print("2. Delete student")
     print("3. Modify student")
@@ -115,5 +117,7 @@ def main():
                 print(error)
     except (EOFError, KeyboardInterrupt):
         print("\nExiting the system.")
+
+
 if __name__ == "__main__":
     main()
