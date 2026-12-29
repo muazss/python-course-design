@@ -1,4 +1,4 @@
-# Student Management System (V10.0)
+# Student Management System
 
 A beginner friendly Python command line program for managing a classroom's student records during a session. Users can add, delete, modify and view students through a menu. Each record contains an ID, name, gender and phone number.
 
