@@ -1,113 +1,113 @@
-# Student Attendance Tracker
+# Student Management System (V10.0)
 
-A command line Python project for recording and reviewing daily student attendance. A teacher or class representative can add students, mark each student as present, absent or late, and view a report for a chosen date. Records are saved locally in JSON so they remain available after the program closes.
+A beginner friendly Python command line program for managing a classroom's student records during a session. Users can add, delete, modify and view students through a menu. Each record contains an ID, name, gender and phone number.
 
-This project was developed for the Python Course Design assignment. It applies functions, lists and dictionaries, file handling, input validation and error handling to a small classroom problem.
+This project is for the Python Course Design assignment. It uses functions, a class, lists, dictionaries, input validation and exception handling.
 
-## Project features
+## Features
 
-- **Student roster** — Add a student by name. The program assigns an ID automatically.
-- **Daily attendance** — Select a student ID, enter a date and mark the student present, absent or late.
-- **Corrections** — Enter another mark for the same student and date to replace the previous mark.
-- **Daily report** — View each student's status and totals for present, absent, late and unmarked students.
-- **Local storage** — The program saves changes in `attendance.json` beside `main.py`.
-- **Input handling** — The program reports invalid dates, unknown IDs and unsupported attendance statuses.
+- **Add student** — Enter a name, gender and phone number. The program assigns a unique ID for the session.
+- **Delete student** — Enter an ID and confirm the deletion.
+- **Modify student** — Enter an ID and replace the student's name, gender and phone number.
+- **View all students** — Display the current records in a table.
+- **Safe exit** — Confirm before leaving the menu.
 
-## Project files
+## Requirements
 
-| File | Purpose |
-| --- | --- |
-| `main.py` | Starts the program and contains the menu, attendance functions and JSON storage functions. |
-| `README.md` | Explains the project, setup, course requirements and demonstration plan. |
-| `tests/test_attendance.py` | Contains four automated test cases using Python's `unittest` module. |
-| `.gitignore` | Excludes generated Python files and local attendance data from Git. |
+Python 3.8 or newer is recommended. The program uses the Python standard library and needs no additional packages.
 
-The program creates `attendance.json` when it first saves data. Keep real student records local and use fictional names in screenshots and demonstrations.
+## Getting started
 
-## Setup and run
-
-Install Python 3.8 or newer. The project uses only the Python standard library.
-
-1. Download or clone the repository.
-2. Open a terminal in the project folder.
-3. Start the program.
+Download the repository from [Python Course Design](https://github.com/muazss/python-course-design), or clone it with
 
 ```bash
+git clone https://github.com/muazss/python-course-design.git
+cd python-course-design
 python3 main.py
 ```
 
 On Windows, use `python main.py` if `python3` is unavailable.
 
-### Using the menu
+## Using the menu
 
 | Option | Action |
 | --- | --- |
-| 1 | Add a student by entering a name. |
-| 2 | Select a student ID, enter a date in `YYYY-MM-DD` format and enter `present`, `absent` or `late`. |
-| 3 | Enter a date to view the attendance report and totals. |
-| 4 | View the student roster and IDs. |
-| 0 | Exit the program. |
+| 1 | Add a student. |
+| 2 | Delete a student by ID after confirmation. |
+| 3 | Modify a student's details by ID. |
+| 4 | View all students. |
+| 0 | Exit after confirmation. |
 
-To correct an attendance mark, choose option 2 again and use the same student ID and date.
+Records exist only while the program is running. Use fictional student information when demonstrating the project.
 
 ### Example session
 
-The following example uses a fictional student.
+The following example shows selected prompts and responses. The menu appears between actions.
 
 ```text
 Choose an option: 1
-Student name: Alex
+Name: Alice
+Gender: F
+Phone: 012345
 Student added with ID 1.
 
-Choose an option: 2
-1. Alex
-Student ID: 1
-Date (YYYY-MM-DD): 2026-12-01
-Status (present/absent/late): present
-Attendance saved.
+Choose an option: 4
+ID     Name                     Gender         Phone
+-------------------------------------------------------
+1      Alice                    F              012345
 
-Choose an option: 3
-Date (YYYY-MM-DD): 2026-12-01
-1. Alex - present
-Summary: present: 1, absent: 0, late: 0, unmarked: 0
+Choose an option: 0
+Exit the system? (yes/no): yes
+Thank you for using the system!
 ```
 
-The menu appears between actions. The example shows the main prompts and responses.
+## Code structure
 
-## How the code works
-
-| Function | Responsibility |
+| File | Purpose |
 | --- | --- |
-| `load_data` and `save_data` | Read and write the roster and attendance in JSON. |
-| `add_student` | Validate the name and assign a student ID. |
-| `check_date` | Check and normalize the date. |
-| `mark_attendance` | Validate the student and status, then store the mark for that date. |
-| `daily_report` | Build the list of student statuses for a date. |
-| `show_students` | Display student IDs and names. |
-| `main` | Run the menu and handle user actions. |
+| `main.py` | Contains the student manager, menu and input functions. |
+| `tests/test_students.py` | Contains automated tests for the student manager. |
+| `README.md` | Explains setup, usage and course requirements. |
+| `.gitignore` | Excludes generated Python files and local data files from Git. |
 
-The JSON data contains a student roster and attendance grouped by date. Each attendance entry connects a student ID to a status.
+The `StudentManager` class keeps a list of student dictionaries and assigns IDs. Its methods add, find, delete and modify records. The menu in `main()` calls these methods after reading user input.
 
-## Testing and test record
+A record has this structure
 
-Run the automated tests from the project folder.
+```python
+{"id": 1, "name": "Alice", "gender": "F", "phone": "012345"}
+```
+
+Phone numbers are stored as text to preserve leading zeros. IDs remain stable when other records are deleted.
+
+## Tests
+
+Run the tests from the project folder with
 
 ```bash
 python3 -m unittest discover -s tests
 ```
 
-| Test case | What it checks |
-| --- | --- |
-| Add student | A name is cleaned and a student ID is assigned. |
-| Mark and correct attendance | A new mark replaces an earlier mark for the same student and date. |
-| Reject invalid input | Invalid dates, statuses and student IDs raise errors. |
-| Save and load | Data can be saved to a temporary JSON file and loaded again. |
+The five written cases cover adding, modifying and deleting students, rejecting empty details and avoiding reuse of IDs during a session. Run the tests and record the actual results before submission.
 
-The test cases are written. Record the actual test results here after running them and fixing any failures.
+## Known limitations
 
-## Group roles
+- Records are stored in memory and are lost when the program exits.
+- Empty fields and missing student IDs are rejected. Phone number formats and duplicate names are not checked.
+- The program has a terminal menu and does not include a graphical interface.
 
-The course asks groups of 3–4 students to contribute and rotate responsibilities. Replace the placeholders with the members' names and actual contributions.
+## Possible improvements
+
+- [ ] Save and load records using JSON or CSV.
+- [ ] Search for students by name.
+- [ ] Sort the student list.
+- [ ] Add phone format validation and duplicate detection.
+
+## Course requirements
+
+### Group roles
+
+The course asks groups of 3–4 students to share and rotate responsibilities. Replace the placeholders with names and actual contributions.
 
 | Member | Initial responsibility |
 | --- | --- |
@@ -116,37 +116,37 @@ The course asks groups of 3–4 students to contribute and rotate responsibiliti
 | To be confirmed | Documentation and demo |
 | To be confirmed, if applicable | Additional development and review |
 
-## Course schedule
+### Weekly schedule
 
 | Day | Course activity | Project work |
 | --- | --- | --- |
-| 1 | Set up Python, VS Code and Git, then review basics. | Prepare the environment and run a small script. |
-| 2 | Practice functions, file handling and error handling. | Plan the roster and attendance data and practice reading and writing JSON. |
-| 3 | Choose the topic and build a working prototype. | Define the menu and implement student registration and attendance marking. |
-| 4 | Finish features, write tests and README, and exchange code for review. | Complete reports and validation, run tests and review the code with another group. |
-| 5 | Present the project and submit the work. | Record the demo, prepare the presentation and answer questions. |
+| 1 | Set up Python, VS Code and Git. | Run a starter script and review Python basics. |
+| 2 | Practice functions, file handling and error handling. | Practice input validation and plan the student record structure. |
+| 3 | Choose the topic and build a prototype. | Implement the menu and student operations. |
+| 4 | Finish features, tests and README, and exchange code for review. | Review input handling, run tests and arrange peer review. |
+| 5 | Present and submit the project. | Record the demo, explain the code and answer questions. |
 
-Push genuine progress to GitHub each day as the course requires. Rotate tasks so every member can explain their contribution.
+Push genuine progress to GitHub each working day. Each member should be able to explain their contribution.
 
-## Submission checklist
+### Submission checklist
 
-- [x] Python source with `main.py` as the entry point
+- [x] Source code with `main.py` as the entry point
 - [x] English README with setup instructions and role placeholders
 - [x] At least three written test cases
 - [ ] Confirm group names and roles
-- [ ] Run tests and record the results
+- [ ] Run tests and record results
 - [ ] Complete peer code review
-- [ ] Record a 2–3 minute screen video with English narration
+- [ ] Record a 2–3 minute screen demo with English narration
 - [ ] Prepare the 5-minute presentation and 2-minute Q&A
-- [ ] Push progress to GitHub each working day and submit the repository link
+- [ ] Push daily progress and submit the repository link
 
-## Demo and presentation plan
+### Demo and presentation
 
-For the 2–3 minute recording, introduce the problem, add two fictional students, mark attendance, show the daily report and correct one mark. Restart the program to demonstrate that records are saved. Explain the actions in English.
+For the video, introduce the classroom problem, add two fictional students, modify one record, view the table and delete a record. Show the exit confirmation and explain that records are held in memory for the session.
 
-For the 5-minute presentation, cover the problem, main features, code structure and test results. Leave time for each member to explain their contribution. Prepare for the 2-minute Q&A by reviewing how the program stores data and handles invalid input.
+For the presentation, explain the menu, the student record structure and input handling. Share the test results once available. Each member should explain their contribution and be ready for questions.
 
-## Grading criteria
+### Grading criteria
 
 | Criterion | Weight |
 | --- | --- |
@@ -156,6 +156,6 @@ For the 5-minute presentation, cover the problem, main features, code structure 
 | Demo and Q&A | 15% |
 | Peer evaluation | 10% |
 
-## Project inspiration
+## Inspiration
 
-The menu in [Python Design](https://github.com/rajj008/Python-design) inspired this project. This implementation focuses on attendance by date and daily reports.
+The menu and feature ideas follow the [Python Design](https://github.com/rajj008/Python-design) example. The program and tests in this repository were written for this project.

@@ -1,124 +1,125 @@
-"""Track daily student attendance from a command line menu."""
+"""Manage student records during a command line session."""
 
-import json
-from datetime import date
-from pathlib import Path
+VERSION = "10.0"
 
 
-DATA_FILE = Path(__file__).with_name("attendance.json")
-STATUSES = ("present", "absent", "late")
+class StudentManager:
+    """Keep student records in memory while the program is running."""
+
+    def __init__(self):
+        self.students = []
+        self.next_id = 1
+
+    @staticmethod
+    def clean_details(name, gender, phone):
+        details = {
+            "name": name.strip(),
+            "gender": gender.strip(),
+            "phone": phone.strip(),
+        }
+        if not all(details.values()):
+            raise ValueError("Name, gender and phone are required.")
+        return details
+
+    def add_student(self, name, gender, phone):
+        details = self.clean_details(name, gender, phone)
+        student = {"id": self.next_id, **details}
+        self.students.append(student)
+        self.next_id += 1
+        return student
+
+    def find_student(self, student_id):
+        for student in self.students:
+            if student["id"] == student_id:
+                return student
+        raise ValueError("Student ID not found.")
+
+    def delete_student(self, student_id):
+        student = self.find_student(student_id)
+        self.students.remove(student)
+
+    def modify_student(self, student_id, name, gender, phone):
+        student = self.find_student(student_id)
+        details = self.clean_details(name, gender, phone)
+        student.update(details)
 
 
-def load_data(path=DATA_FILE):
-    if not path.exists():
-        return {"students": {}, "attendance": {}}
-    with path.open(encoding="utf-8") as file:
-        data = json.load(file)
-    if not isinstance(data, dict) or not all(
-        isinstance(data.get(key), dict) for key in ("students", "attendance")
-    ):
-        raise ValueError("Invalid attendance data format.")
-    return data
+def print_menu():
+    print("=" * 40)
+    print(f"Student Management System V{VERSION}")
+    print("1. Add student")
+    print("2. Delete student")
+    print("3. Modify student")
+    print("4. View all students")
+    print("0. Exit")
+    print("=" * 40)
 
 
-def save_data(data, path=DATA_FILE):
-    temporary_path = path.with_suffix(path.suffix + ".tmp")
-    with temporary_path.open("w", encoding="utf-8") as file:
-        json.dump(data, file, indent=2, ensure_ascii=False)
-        file.write("\n")
-    temporary_path.replace(path)
-
-
-def add_student(data, name):
-    name = name.strip()
-    if not name:
-        raise ValueError("Student name cannot be empty.")
-    student_id = str(max((int(key) for key in data["students"]), default=0) + 1)
-    data["students"][student_id] = name
+def read_student_id():
+    try:
+        student_id = int(input("Student ID: ").strip())
+    except ValueError:
+        raise ValueError("Enter a numeric student ID.") from None
+    if student_id < 1:
+        raise ValueError("Student ID must be positive.")
     return student_id
 
 
-def check_date(value):
-    try:
-        return date.fromisoformat(value).isoformat()
-    except ValueError:
-        raise ValueError("Enter a valid date in YYYY-MM-DD format.") from None
+def read_details():
+    return input("Name: "), input("Gender: "), input("Phone: ")
 
 
-def mark_attendance(data, day, student_id, status):
-    day = check_date(day)
-    status = status.strip().lower()
-    if student_id not in data["students"]:
-        raise ValueError("Student ID not found.")
-    if status not in STATUSES:
-        raise ValueError("Status must be present, absent or late.")
-    data["attendance"].setdefault(day, {})[student_id] = status
-
-
-def daily_report(data, day):
-    day = check_date(day)
-    records = data["attendance"].get(day, {})
-    return [
-        (student_id, name, records.get(student_id, "unmarked"))
-        for student_id, name in data["students"].items()
-    ]
-
-
-def show_students(data):
-    if not data["students"]:
-        print("No students added yet.")
-    for student_id, name in data["students"].items():
-        print(f"{student_id}. {name}")
+def show_students(students):
+    if not students:
+        print("No students recorded yet.")
+        return
+    print(f"{'ID':<6} {'Name':<24} {'Gender':<14} Phone")
+    print("-" * 55)
+    for student in students:
+        print(
+            f"{student['id']:<6} {student['name']:<24} "
+            f"{student['gender']:<14} {student['phone']}"
+        )
 
 
 def main():
+    manager = StudentManager()
     try:
-        data = load_data()
-    except (OSError, ValueError) as error:
-        print(f"Could not load attendance data: {error}")
-        return
-
-    while True:
-        print("\nStudent Attendance Tracker")
-        print("1. Add student\n2. Mark attendance\n3. View daily report")
-        print("4. View student roster\n0. Exit")
-        choice = input("Choose an option: ").strip()
-        try:
-            if choice == "1":
-                student_id = add_student(data, input("Student name: "))
-                save_data(data)
-                print(f"Student added with ID {student_id}.")
-            elif choice == "2":
-                if not data["students"]:
-                    print("Add a student first.")
-                    continue
-                show_students(data)
-                student_id = input("Student ID: ").strip()
-                day = input("Date (YYYY-MM-DD): ").strip()
-                status = input("Status (present/absent/late): ")
-                mark_attendance(data, day, student_id, status)
-                save_data(data)
-                print("Attendance saved.")
-            elif choice == "3":
-                day = input("Date (YYYY-MM-DD): ").strip()
-                rows = daily_report(data, day)
-                counts = {status: 0 for status in (*STATUSES, "unmarked")}
-                for student_id, name, status in rows:
-                    print(f"{student_id}. {name} - {status}")
-                    counts[status] += 1
-                print("Summary:", ", ".join(f"{key}: {value}" for key, value in counts.items()))
-            elif choice == "4":
-                show_students(data)
-            elif choice == "0":
-                print("Goodbye!")
-                break
-            else:
-                print("Choose a number from the menu.")
-        except ValueError as error:
-            print(error)
-        except OSError as error:
-            print(f"Could not save attendance data: {error}. Exiting.")
-            break
+        while True:
+            print_menu()
+            choice = input("Choose an option: ").strip()
+            try:
+                if choice == "1":
+                    student = manager.add_student(*read_details())
+                    print(f"Student added with ID {student['id']}.")
+                elif choice == "2":
+                    student_id = read_student_id()
+                    student = manager.find_student(student_id)
+                    if input(f"Delete {student['name']}? (yes/no): ").strip().lower() == "yes":
+                        manager.delete_student(student_id)
+                        print("Student deleted.")
+                    else:
+                        print("Deletion cancelled.")
+                elif choice == "3":
+                    student_id = read_student_id()
+                    manager.find_student(student_id)
+                    manager.modify_student(student_id, *read_details())
+                    print("Student updated.")
+                elif choice == "4":
+                    show_students(manager.students)
+                elif choice == "0":
+                    answer = input("Exit the system? (yes/no): ").strip().lower()
+                    if answer == "yes":
+                        print("Thank you for using the system!")
+                        break
+                    if answer != "no":
+                        print("Enter yes or no.")
+                else:
+                    print("Choose a number from the menu.")
+            except ValueError as error:
+                print(error)
+    except (EOFError, KeyboardInterrupt):
+        print("\nExiting the system.")
 
 
 if __name__ == "__main__":
