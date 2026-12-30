@@ -53,21 +53,27 @@ Choose an option at the menu. Enter a student ID when deleting or modifying a re
 The example uses a sample phone number. The menu appears between actions.
 
 ```text
-Choose an option: 1
-Name: Muaz
-Gender: Not specified
-Phone: 012345
-Student added with ID 1.
+Choose an option: 3
+Student ID: 1
+Name: Muaz Ahmed
+Gender: M
+Phone: 098765
+------------------------------------------------------------
+Student updated.
+------------------------------------------------------------
+Delete a student
 
+Choose an option: 2
+Student ID: 1
+Delete Muaz Ahmed? (yes/no): 
+yes
+Student deleted.
+------------------------------------------------------------
+View after deletion
 Choose an option: 4
-ID     Name                     Gender         Phone
--------------------------------------------------------
-1      Muaz                     Not specified  012345
+No students recorded yet.
+This assumes only one student was added. These outputs match your GitHub code.
 
-Choose an option: 0
-Exit the system? (yes/no): yes
-Thank you for using the system!
-```
 
 ## Code structure
 
